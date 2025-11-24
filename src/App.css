@@ -1,0 +1,92 @@
+:root {
+  /* Mumbossador Brand Colours */
+  --espresso-brown: #3D1D19;
+  --cherry-red: #8B0000;
+  --gold: #D4AF37;
+  --dusty-rose: #F4C2C2;
+  --ivory: #F8F4E3;
+
+  /* Base variables */
+  --text: var(--ivory);
+  --background: var(--espresso-brown);
+  --accent: var(--gold);
+  --highlight: var(--dusty-rose);
+  --primary: var(--cherry-red);
+  --muted: #7b6e6e;
+  --radius: 16px;
+}
+
+/* Font imports */
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/LufgaThin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/LufgaLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/LufgaRegular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/LufgaBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lufga';
+  src: url('fonts/LufgaItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OrangeAvenue';
+  src: url('fonts/OrangeAvenue.otf') format('opentype');
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'BeauRivage';
+  src: url('fonts/BeauRivage-Regular.ttf') format('opentype');
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* General page setup */
+html, body {
+  height: 100%;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Lufga', sans-serif; 
+}
+
+section{
+  overflow: hidden;
+  padding: 50px 0;
+}
+
+/* Center layout */
+/* Container box */
+.container {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 40px;
+}
