@@ -1,171 +1,96 @@
-nav {
+/* Navbar container */
+.navbar {
   display: flex;
-  min-width: 680px;
-  max-width: 1160px;
-  border-radius: 50px;
-  margin: 40px auto;
-  align-items: center;
   justify-content: space-between;
-  padding: 0.2rem 1rem;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  background-color: var(--ivory);
+  color: var(--espresso-brown);
+  border-bottom: 1px solid #ddd;
   position: sticky;
-  top: 40px;
-  z-index: 50;
+  top: 0;
+  z-index: 1000;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: var(--espresso-brown);
-  font-weight: 600;
-  font-size: 1.125rem;
+/* Logo styling */
+
+.navbar-left{
+  max-width: 160px;
 }
 
 .logo {
-  width: 100px;
-}
-
-.links {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.link {
-  font-family: 'Lufga', sans-serif;
-  padding: 0.5rem 0.75rem;
-  text-decoration: none;
-  color: var(--text);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  transition: background 0.2s ease;
-}
-
-.signup{
-  background: var(--dusty-rose);
-  color: var(--cherry-red);
-}
-
-.link.signup:hover{
-  background: var(--espresso-brown);
-  color: var(--dusty-rose);
-}
-
-.link.active{
-  color: var(--cherry-red);
-}
-
-.link:hover {
-  background: var(--dusty-rose);
-  color: var(--cherry-red);
-  text-decoration-line: none;
-}
-
-.hamburger {
-  display: none;
-  background: transparent;
-  border: none;
-  padding: 8px;
   cursor: pointer;
 }
 
-/* ====== LAPTOPS ====== */
-@media (max-width: 1279px) {
-  nav {
-    min-width: 480px;
-    max-width: 100%;
-    margin: 40px 10%;
-  }
-
-} 
-
-/* ====== TABLETS ====== */
-@media (max-width: 768px) {
-  nav {
-    min-width: 480px;
-    max-width: 100%;
-    margin: 40px 5%;
-    padding: 0.6rem 1rem;
-  }
-
-  .links{
-    gap: 0;
-  }
-
-  nav p{
-    font-size: smaller;
-  }
-
-  .logo{
-    width: 180px;
-  }
-} 
-
-@media (max-width: 480px) {
-  nav {
-    min-width: 300px;
-    width: 100%;
-    margin: auto;
-    padding: 0.6rem 1rem;
-    background-color: transparent;
-  }
-
-  .hamburger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--cherry-red);
-  }
-
-  .links {
-    display: none;
-  }
-
-  /* Hidden by default */
-  .mobile-menu {
-    display: none;
-    position: absolute;
-    z-index: 51;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem 1.5rem;
-    border-top: 1px solid #e5e7eb;
-    background: var(--ivory);
-    width: 100%;
-    animation: slideDown 0.3s ease forwards;
-  }
-
-  /* When active (React adds this with state) */
-  header .mobile-menu.active {
-    display: flex;
-  }
-
-  .mobile-link {
-    display: block;
-    width: 100%;
-    padding: 0.6rem 0;
-    color: var(--espresso-brown);
-    text-decoration: none;
-    border-radius: 6px;
-    font-family: 'Lufga', sans-serif;
-    font-size: 1rem;
-  }
-
-  .mobile-link:hover {
-    background: var(--dusty-rose);
-    color: var(--cherry-red);
-  }
+/* Navigation links */
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
 }
 
-/* Animation */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.navbar-links a {
+  font-family: 'Allura', cursive;
+  font-size: 30px;
+  text-decoration: none;
+  color: var(--cherry-red);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--primary-color); /* Optional: highlight color */
+}
+
+/* Profile menu */
+.profile-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-photo {
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.profile-name{
+  font-size: 12px;
+  margin-right: 10px;
+}
+
+/* Dropdown menu */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--ivory);
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 200px;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  list-style: none;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.dropdown li {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: var(--espresso-brown);
+}
+
+.dropdown li:hover {
+  background-color: #f5f5f5;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
 }

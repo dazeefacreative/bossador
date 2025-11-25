@@ -1,4 +1,3 @@
-// AuthContext.jsx
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { auth, fetchUserFromBackend } from "../components/Firebase";
 import { onAuthStateChanged } from "firebase/auth";
@@ -7,6 +6,7 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -21,17 +21,21 @@ export const AuthProvider = ({ children }) => {
       } else {
         setUser(null);
       }
+      setLoading(false);
     });
 
     return () => unsubscribe();
   }, []);
 
   const updateSubscription = (subscription) => {
-    setUser((prev) => ({ ...prev, subscription }));
+    setUser((prev) => ({
+      ...prev,
+      subscription,
+    }));
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, updateSubscription }}>
+    <AuthContext.Provider value={{ user, setUser, updateSubscription, loading }}>
       {children}
     </AuthContext.Provider>
   );

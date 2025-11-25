@@ -1,18 +1,23 @@
-// ProtectedRoute.jsx
 import React from "react";
 import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import Preloader from "./Preloader";
 
-export default function ProtectedRoute({ user, subscription, children }) {
-  // Check if user is logged in
+export default function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <Preloader />;
+  }
+
   if (!user) {
-    return <Navigate to="/signin" replace />;
+    return <Navigate to="/signup" replace />;
   }
 
-  // Check if subscription exists and is active
   const now = new Date();
-  if (!subscription || new Date(subscription.endDate) < now) {
-    return <Navigate to="/subscribe" replace />; // redirect to subscription page
+  if (!user.subscription || new Date(user.subscription.endDate) < now) {
+    return <Navigate to="/subscribe" replace />;
   }
 
-  return children; // allowed
+  return children;
 }
