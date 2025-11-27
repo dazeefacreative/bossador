@@ -12,46 +12,53 @@ import {
 } from "./AuthService";
 import { useAuth } from "../context/AuthContext";
 
-export default function AuthButtons({setMessage}) {
+export default function AuthButtons({ setMessage }) {
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleMessage = (msg) =>{
-    setMessage(msg)
-  }
+  const handleMessage = (msg) => {
+    setMessage(msg);
+  };
 
   const navigate = useNavigate();
   const { setUser } = useAuth();
 
   const registerWithEmail = async () => {
     if (!name.trim()) {
-      handleMessage({err: "Name is required"});
+      handleMessage({ err: "Name is required" });
       return;
     }
     if (password !== confirmPassword) {
-      handleMessage({err: "Passwords do not match"});      
+      handleMessage({ err: "Passwords do not match" });
       return;
     }
+
+    setLoading(true);
     try {
       const user = await handleEmailSignup(name, email, password);
       if (user) {
         await handlePostLogin(user, setUser);
-        handleMessage({success: "Success" });
+        handleMessage({ success: "Success" });
         navigate("/");
       }
     } catch (error) {
-      handleMessage(error.message);
+      handleMessage({ err: error.message });
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleEmailLoginClick = async () => {
     if (!email.trim() || !password.trim()) {
-      handleMessage({err: "Email and password is required"});
+      handleMessage({ err: "Email and password is required" });
       return;
     }
+
+    setLoading(true);
     try {
       const user = await handleEmailLogin(email, password);
       if (user) {
@@ -60,19 +67,21 @@ export default function AuthButtons({setMessage}) {
       }
     } catch (error) {
       if (error.code === "auth/wrong-password") {
-        handleMessage({err: "Incorrect password"});
+        handleMessage({ err: "Incorrect password" });
       } else if (error.code === "auth/user-not-found") {
-        handleMessage({err: "This email does not exist, please register."});
+        handleMessage({ err: "This email does not exist, please register." });
       } else if (error.code === "auth/invalid-credential") {
-        handleMessage({err: "Invalid credential, please check email and password"});   
+        handleMessage({ err: "Invalid credential, please check email and password" });
       } else {
-        // handleMessage(error.message);
-        handleMessage({err: error.message});  
+        handleMessage({ err: error.message });
       }
+    } finally {
+      setLoading(false);
     }
   };
 
   const useGoogleLogin = async () => {
+    setLoading(true);
     try {
       const user = await handleGoogleLogin();
       if (user) {
@@ -81,17 +90,19 @@ export default function AuthButtons({setMessage}) {
       }
     } catch (error) {
       if (error.code === "auth/account-exists-with-different-credential") {
-        handleMessage({err: "This email is already registered with a password. Please login using your password."});
+        handleMessage({
+          err: "This email is already registered with a password. Please login using your password.",
+        });
       } else {
-        handleMessage({err: error.message});
+        handleMessage({ err: error.message });
       }
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="signup-form">
-      {/* {errmessage && <p className="error-message">{errmessage}</p>} */}
-
       {!isRegister && (
         <>
           <div>
@@ -104,7 +115,7 @@ export default function AuthButtons({setMessage}) {
             </p>
           </div>
 
-          <button className="googleBtn" onClick={useGoogleLogin}>
+          <button className="googleBtn" onClick={useGoogleLogin} disabled={loading}>
             <FcGoogle className="googleIcon" />
             Sign in with Google
           </button>
@@ -138,9 +149,15 @@ export default function AuthButtons({setMessage}) {
           </div>
 
           <div className="signup-wrap">
-            <button onClick={handleEmailLoginClick} className="btn loginBtn">
-              Log In with Email
-            </button>
+            <button onClick={handleEmailLoginClick} className="btn loginBtn" disabled={loading}>
+            {loading ? (
+              <>
+                <span className="spinner" /> Logging in...
+              </>
+            ) : (
+              "Log In with Email"
+            )}
+          </button>
           </div>
         </>
       )}
@@ -157,7 +174,7 @@ export default function AuthButtons({setMessage}) {
             </p>
           </div>
 
-          <button className="googleBtn" onClick={useGoogleLogin}>
+          <button className="googleBtn" onClick={useGoogleLogin} disabled={loading}>
             <FcGoogle className="googleIcon" />
             Sign in with Google
           </button>
@@ -211,8 +228,14 @@ export default function AuthButtons({setMessage}) {
           </div>
 
           <div className="signup-wrap">
-            <button onClick={registerWithEmail} className="btn signupBtn">
-              Create Account
+            <button onClick={registerWithEmail} className="btn signupBtn" disabled={loading}>
+              {loading ? (
+                <>
+                  <span className="spinner" /> Creating...
+                </>
+              ) : (
+                "Create Account"
+              )}
             </button>
           </div>
         </>

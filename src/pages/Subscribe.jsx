@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 
 export default function Subscribe() {
   const { user, updateSubscription } = useAuth();
-  const [plan, setPlan] = useState("basic");
+  const [plan, setPlan] = useState("Monthly");
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
@@ -23,10 +23,10 @@ export default function Subscribe() {
     case "Monthly":
       endDate.setMonth(endDate.getMonth() + 1);
       break;
-    case "Quarterly":
+    case "3-Months":
       endDate.setMonth(endDate.getMonth() + 3);
       break;
-    case "Yearly":
+    case "Annually":
       endDate.setFullYear(endDate.getFullYear() + 1);
       break;
     default:
@@ -64,14 +64,13 @@ export default function Subscribe() {
 
   return (
     <main>
-      <Header />
       <section>
       <div className="subscribe-page">
       <h2>Choose a Subscription Plan</h2>
       <select value={plan} onChange={(e) => setPlan(e.target.value)}>
         <option value="Monthly">Monthly</option>
-        <option value="Quarterly">Quarterly</option>
-        <option value="Yearly">Yearly</option>
+        <option value="3-Months">3-Months</option>
+        <option value="Annually">Annually</option>
       </select>
       <button onClick={handleSubscribe}>Subscribe</button>
       {message && <p className="error-message">{message}</p>}

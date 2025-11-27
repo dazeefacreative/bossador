@@ -8,6 +8,12 @@ import "./Header.css";
 import noImage from "../assets/icons/no-image.jpg"
 import logo from "../assets/icons/Bossador logo2.png"
 
+import { GoTrash } from "react-icons/go";
+import { LiaUserEditSolid } from "react-icons/lia";
+import { CiEdit } from "react-icons/ci";
+import { GoCreditCard } from "react-icons/go";
+import { LuSearch } from "react-icons/lu";
+
 export default function Navbar() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -26,6 +32,10 @@ export default function Navbar() {
   const handleEditDetails = () => {
     navigate("/edit-profile");
   };
+
+  const handleChangePassword =() => {
+    navigate("/change-password")
+  }
 
   const handleSubscription = () => {
     navigate("/subscribe");
@@ -49,11 +59,10 @@ export default function Navbar() {
         <img className="logo" onClick={() => navigate("/")} src={logo}/>
       </div>
 
-      <nav className="navbar-links">
-        <Link to="/">Dashboard</Link>
-        <Link to="/blog">Exclusive Contents</Link>
-        <Link to="/product">Products</Link> {/* Replace with your actual route */}
-      </nav>
+      <div className="search-bar">
+        <input type="text" name="search" placeholder="Search for content" />
+        <LuSearch/>
+      </div>
 
       <div className="navbar-right">
         {user && (
@@ -67,17 +76,22 @@ export default function Navbar() {
             className="profile-photo">
               <img src={user.displayPhoto? user.displayPhoto : noImage}/>
             </div>
-              {!dropdownOpen? "▼" : "▲"}
+          
             </div>
 
 
             {dropdownOpen && (
-              <ul className="dropdown">
-                <li onClick={handleEditDetails}>Edit Details</li>
-                <li onClick={handleSubscription}>Subscription</li>
-                <li onClick={handleDeleteAccount}>Delete Account</li>
-                <li onClick={handleLogout}>Logout</li>
-              </ul>
+              <div className="dropdown">
+                <ul>
+                  <li onClick={handleEditDetails}><span><LiaUserEditSolid /></span>Manage Account</li>
+                  <li onClick={handleChangePassword}><span><CiEdit/></span>Change Password</li>
+                  <li onClick={handleSubscription}><span><GoCreditCard/></span>Manage Subscription</li>
+                  <li onClick={handleDeleteAccount}><span><GoTrash/></span>Delete Account</li>
+                </ul>
+                <div onClick={handleLogout}>Logout</div>
+              </div>
+
+              
             )}
           </div>
         )}

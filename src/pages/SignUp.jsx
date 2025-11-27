@@ -30,7 +30,7 @@ export default function Signup() {
         <title>Signup | Bossador</title>
       </Helmet>
 
-      <main className="section">
+      <main className="signup-section">
         <div className="signup-container">
           <div className="content-wrap">
             <h2>
