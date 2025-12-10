@@ -58,22 +58,35 @@
 }
 
 .profile-name{
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.profile-email{
   font-size: 12px;
-  margin-right: 10px;
+}
+
+.breakline{
+  width: 100%;
+  border-bottom: 0.25px solid rgb(203, 202, 202);
+  /* background-color: var(--espresso-brown); */
 }
 
 /* Dropdown menu */
 .dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   position: absolute;
   top: 100%;
   right: 0;
   background-color: white;
-  border: 1px solid #ccc;
+  border: 1px solid #ddd;
   border-radius: 6px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   width: 300px;
   margin-top: 0.5rem;
-  padding: 50px 20px;
+  padding: 30px 20px;
   z-index: 999;
   animation: fadeIn 0.3s ease-out;
 }
@@ -130,6 +143,26 @@ span svg{
 .dropdown li:hover {
   background-color: #F5E6E6;
   border-radius: 5px;
+}
+
+.btn{
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout {
+  background-color: var(--cherry-red);
+  color: white;
+  font-size: inherit;
+  padding: 10px 20px;
+  text-align: center;
+  width: 100%;
+  border: none;
+  font-size: 1rem;
+}
+
+.logout:hover{
+  background-color: #5B1E26;
 }
 
 /* Fade-in animation */

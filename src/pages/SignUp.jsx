@@ -4,15 +4,17 @@ import AuthButtons from "../components/AuthButtons";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+import { useContent } from "../content/web-content"
+
 import women from "../assets/images/Women.png";
 import "./Signin.css";
-import ErrorDisplay from "../components/ErrorDisplay";
+import MessageDisplay from "../components/MessageDisplay";
 import Preloader from "../components/Preloader";
 
 export default function Signup() {
   const [message, setMessage] = useState({err: "", success: ""});
-  // const [errmessage, setErrMessage] = useState("");
-  // const [successMessage, setSuccessMessage] = useState("");
+  const {content, loadingContent, error} = useContent()
+
   const { user, loading } = useAuth(); // ✅ Access user and loading
   const navigate = useNavigate();
 
@@ -23,6 +25,8 @@ export default function Signup() {
   }, [user, loading, navigate]);
 
   if (loading) return <Preloader />; // ✅ Prevent premature render
+  if (loadingContent) return <Preloader />; // ✅ Prevent premature render
+  if (error) return <div>Error loading content</div>
 
   return (
     <>
@@ -34,17 +38,15 @@ export default function Signup() {
         <div className="signup-container">
           <div className="content-wrap">
             <h2>
-              Join <span>WOMEN</span> who attract
+              {content.signinTitleStart}{" "}<span>{content.signinTitleSpan}</span>{" "}{content.signinTitleEnd}
             </h2>
-            <p>
-              Sign up today and unlock exclusive content, steady leads, meaningful support, and the chance to connect with other women winning in the room.
-            </p>
+            <p>{content.signinBody}</p>
             <div className="hero-image">
               <img src={women} alt="Bossador women" />
             </div>
           </div>
 
-          <ErrorDisplay message={message} setMessage={setMessage}/>
+          <MessageDisplay message={message} setMessage={setMessage}/>
 
           <AuthButtons setMessage={setMessage}/>
         </div>

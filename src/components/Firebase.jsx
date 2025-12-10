@@ -16,12 +16,12 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
 // Save user to backend
-export async function saveUserToBackend({ uid, name, email, provider }) {
+export async function saveUserToBackend({ uid, name, email, provider, picture }) {
   try {
     const res = await fetch("https://mumbossador.com/api/save_user.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid, name, email, provider }),
+      body: JSON.stringify({ uid, name, email, provider, picture }),
     });
     return await res.json();
   } catch (err) {
@@ -43,6 +43,7 @@ export async function fetchUserFromBackend(uid) {
         name: data.user.name,
         email: data.user.email,
         provider: data.user.provider,
+        picture: data.user.picture,
         subscription: {
           status: data.user.subscription_status || "inactive",
           plan: data.user.subscription_plan || null,

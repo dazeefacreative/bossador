@@ -1,8 +1,5 @@
 import React, { useState } from "react";
-import { FaRegUser } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { RiLockPasswordLine } from "react-icons/ri";
-import { FcGoogle } from "react-icons/fc";
+import {icons} from "./icons";
 import { useNavigate } from "react-router-dom";
 import {
   handleGoogleLogin,
@@ -18,47 +15,65 @@ export default function AuthButtons({ setMessage }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleMessage = (msg) => {
-    setMessage(msg);
-  };
-
+  const [mailClickLoading, setMailClickLoading] = useState(false);
+  const [googleClickLoading, setGoogleClickLoading] = useState(false);
   const navigate = useNavigate();
   const { setUser } = useAuth();
 
+ function nameChange(e) {
+  const toTitleCase = (str) => {
+    return str
+      .replace(/-/g, "")            // remove hyphens
+      .replace(/\s+/g, " ")         // normalise spaces
+      .trim()
+      .split(" ")
+      .map(word => {
+        // ignore empty words
+        if (!word) return "";
+
+        // First letter uppercase, rest lowercase
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      })
+      .join(" ");
+  };
+
+  setName(toTitleCase(e.target.value));
+}
+
+
   const registerWithEmail = async () => {
     if (!name.trim()) {
-      handleMessage({ err: "Name is required" });
+      setMessage({ err: "Name is required" });
       return;
     }
     if (password !== confirmPassword) {
-      handleMessage({ err: "Passwords do not match" });
+      setMessage({ err: "Passwords do not match" });
       return;
     }
 
-    setLoading(true);
+    setMailClickLoading(true);
     try {
       const user = await handleEmailSignup(name, email, password);
       if (user) {
         await handlePostLogin(user, setUser);
-        handleMessage({ success: "Success" });
+        setMessage({ success: "Success" });
         navigate("/");
       }
     } catch (error) {
-      handleMessage({ err: error.message });
+      setMessage({ err: error.message });
     } finally {
-      setLoading(false);
+      setMailClickLoading(false);
     }
   };
 
+
   const handleEmailLoginClick = async () => {
     if (!email.trim() || !password.trim()) {
-      handleMessage({ err: "Email and password is required" });
+      setMessage({ err: "Email and password is required" });
       return;
     }
 
-    setLoading(true);
+    setMailClickLoading(true);
     try {
       const user = await handleEmailLogin(email, password);
       if (user) {
@@ -67,21 +82,21 @@ export default function AuthButtons({ setMessage }) {
       }
     } catch (error) {
       if (error.code === "auth/wrong-password") {
-        handleMessage({ err: "Incorrect password" });
+        setMessage({ err: "Incorrect password" });
       } else if (error.code === "auth/user-not-found") {
-        handleMessage({ err: "This email does not exist, please register." });
+        setMessage({ err: "This email does not exist, please register." });
       } else if (error.code === "auth/invalid-credential") {
-        handleMessage({ err: "Invalid credential, please check email and password" });
+        setMessage({ err: "Invalid credential, please check email and password" });
       } else {
-        handleMessage({ err: error.message });
+        setMessage({ err: error.message });
       }
     } finally {
-      setLoading(false);
+      setMailClickLoading(false);
     }
   };
 
   const useGoogleLogin = async () => {
-    setLoading(true);
+    setGoogleClickLoading(true);
     try {
       const user = await handleGoogleLogin();
       if (user) {
@@ -90,14 +105,16 @@ export default function AuthButtons({ setMessage }) {
       }
     } catch (error) {
       if (error.code === "auth/account-exists-with-different-credential") {
-        handleMessage({
+        setMessage({
           err: "This email is already registered with a password. Please login using your password.",
         });
+      } else if (error.code === "auth/popup-blocked") {
+        setMessage({ err: "Popup is blocked, please enable popup." });
       } else {
-        handleMessage({ err: error.message });
+        setMessage({ err: error.message });
       }
     } finally {
-      setLoading(false);
+      setGoogleClickLoading(false);
     }
   };
 
@@ -105,19 +122,19 @@ export default function AuthButtons({ setMessage }) {
     <div className="signup-form">
       {!isRegister && (
         <>
-          <div>
-            <h3>Login</h3>
-            <p className="toggleText">
-              Not registered?{" "}
-              <span className="toggleLink" onClick={() => setIsRegister(true)}>
-                Create an account
-              </span>
-            </p>
-          </div>
+          <h3>Login</h3>
 
-          <button className="googleBtn" onClick={useGoogleLogin} disabled={loading}>
-            <FcGoogle className="googleIcon" />
-            Sign in with Google
+          <button className="googleBtn" onClick={useGoogleLogin} disabled={googleClickLoading}>
+            {googleClickLoading ? (
+              <>
+                <span className="spinner" /> Signing in...
+              </>
+            ) : (
+              <>
+              <span className="google-wrap">{icons.google}</span>
+              Sign in with Google
+            </>
+            )}
           </button>
 
           <div className="breaker">
@@ -128,7 +145,7 @@ export default function AuthButtons({ setMessage }) {
 
           <div>
             <div className="inputGroup">
-              <MdEmail className="inputIcon" />
+              {icons.email}
               <input
                 type="email"
                 placeholder="Email"
@@ -138,7 +155,7 @@ export default function AuthButtons({ setMessage }) {
             </div>
 
             <div className="inputGroup">
-              <RiLockPasswordLine className="inputIcon" />
+              {icons.password}
               <input
                 type="password"
                 placeholder="Password"
@@ -149,34 +166,41 @@ export default function AuthButtons({ setMessage }) {
           </div>
 
           <div className="signup-wrap">
-            <button onClick={handleEmailLoginClick} className="btn loginBtn" disabled={loading}>
-            {loading ? (
+            <button onClick={handleEmailLoginClick} className="btn signinBtn" disabled={mailClickLoading}>
+            {mailClickLoading ? (
               <>
                 <span className="spinner" /> Logging in...
               </>
             ) : (
-              "Log In with Email"
+              "Login with Email"
             )}
           </button>
           </div>
+              <p className="toggleText">
+              Don’t have an account?{" "}
+              <span className="toggleLink" onClick={() => setIsRegister(true)}>
+                Create an account
+              </span>
+            </p>
         </>
       )}
 
       {isRegister && (
         <>
-          <div>
-            <h3>Sign up</h3>
-            <p className="toggleText">
-              Already have an account?{" "}
-              <span className="toggleLink" onClick={() => setIsRegister(false)}>
-                Log in
-              </span>
-            </p>
-          </div>
 
-          <button className="googleBtn" onClick={useGoogleLogin} disabled={loading}>
-            <FcGoogle className="googleIcon" />
-            Sign in with Google
+          <h3>Sign up</h3>
+
+          <button className="googleBtn" onClick={useGoogleLogin} disabled={googleClickLoading}>
+            {googleClickLoading ? (
+              <>
+                <span className="spinner" /> Signing in...
+              </>
+            ) : (
+              <>
+              <span className="google-wrap">{icons.google}</span>
+              Sign in with Google
+            </>
+            )}
           </button>
 
           <div className="breaker">
@@ -187,17 +211,17 @@ export default function AuthButtons({ setMessage }) {
 
           <div>
             <div className="inputGroup">
-              <FaRegUser className="inputIcon" />
+              {icons.user}
               <input
                 type="text"
                 placeholder="Username"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={nameChange}
               />
             </div>
 
             <div className="inputGroup">
-              <MdEmail className="inputIcon" />
+              {icons.email}
               <input
                 type="email"
                 placeholder="Email"
@@ -207,7 +231,7 @@ export default function AuthButtons({ setMessage }) {
             </div>
 
             <div className="inputGroup">
-              <RiLockPasswordLine className="inputIcon" />
+              {icons.password}
               <input
                 type="password"
                 placeholder="Password"
@@ -217,7 +241,7 @@ export default function AuthButtons({ setMessage }) {
             </div>
 
             <div className="inputGroup">
-              <RiLockPasswordLine className="inputIcon" />
+              {icons.password}
               <input
                 type="password"
                 placeholder="Confirm Password"
@@ -228,8 +252,8 @@ export default function AuthButtons({ setMessage }) {
           </div>
 
           <div className="signup-wrap">
-            <button onClick={registerWithEmail} className="btn signupBtn" disabled={loading}>
-              {loading ? (
+            <button onClick={registerWithEmail} className="btn signinBtn" disabled={mailClickLoading}>
+              {mailClickLoading ? (
                 <>
                   <span className="spinner" /> Creating...
                 </>
@@ -238,6 +262,12 @@ export default function AuthButtons({ setMessage }) {
               )}
             </button>
           </div>
+              <p className="toggleText">
+              Already have an account?{" "}
+              <span className="toggleLink" onClick={() => setIsRegister(false)}>
+                Login
+              </span>
+            </p>
         </>
       )}
 

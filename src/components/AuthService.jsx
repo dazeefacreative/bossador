@@ -2,20 +2,27 @@ import { auth, googleProvider, saveUserToBackend, fetchUserFromBackend } from ".
 import {
   signInWithPopup,
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+  signInWithEmailAndPassword
 } from "firebase/auth";
 
-// Signup: Save user to backend
+import { avatars } from "./DisplayPicture";
+
+
+// Signup with Email
 export async function handleEmailSignup(name, email, password) {
   try {
     const result = await createUserWithEmailAndPassword(auth, email, password);
     const user = result.user;
+
+    const randomIndex = Math.floor(Math.random() * avatars.length);
+    const randomAvatar = avatars[randomIndex];
 
     await saveUserToBackend({
       uid: user.uid,
       name,
       email: user.email,
       provider: "email",
+      picture: randomAvatar
     });
 
     return user;
@@ -24,7 +31,9 @@ export async function handleEmailSignup(name, email, password) {
   }
 }
 
-// Login: Authenticate only
+
+
+// Login with Email
 export async function handleEmailLogin(email, password) {
   try {
     const result = await signInWithEmailAndPassword(auth, email, password);
@@ -34,19 +43,33 @@ export async function handleEmailLogin(email, password) {
   }
 }
 
-// Google login: Save only if new
+
+
+// Google Login
 export async function handleGoogleLogin() {
   try {
     const result = await signInWithPopup(auth, googleProvider);
     const user = result.user;
 
-    const res = await fetch(`/api/users/${user.uid}`);
-    if (res.status === 404) {
+    let existingUser = null;
+
+    try {
+      existingUser = await fetchUserFromBackend(user.uid);
+    } catch (error) {
+      // Not found means new user
+    }
+
+    if (!existingUser) {
+
+      const newImgURL = user.photoURL
+      
+
       await saveUserToBackend({
         uid: user.uid,
         name: user.displayName,
         email: user.email,
         provider: "google",
+        picture: user.photoURL
       });
     }
 
@@ -56,7 +79,9 @@ export async function handleGoogleLogin() {
   }
 }
 
-// Post-login: Fetch and format user
+
+
+// Post Login
 export async function handlePostLogin(firebaseUser, setUser) {
   try {
     const userData = await fetchUserFromBackend(firebaseUser.uid);

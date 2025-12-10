@@ -1,83 +1,104 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useContent } from "../content/web-content";
+import Preloader from "../components/Preloader";
+import MessageDisplay from "../components/MessageDisplay";
+import { loadStripe } from "@stripe/stripe-js";
+import NoContent from "./NoContent";
 
+// Stripe publishable key
+const stripePromise = loadStripe("pk_test_51Sazz2QdYSCz200639zzaDgYDbUT4lf0Wy2MApuObPxUNiKzAkYueC9w0mH7nwayO7bLNjwnU0DWJNIQqdGeHYv300YX5IjnnQ");
 
 export default function Subscribe() {
-  const { user, updateSubscription } = useAuth();
-  const [plan, setPlan] = useState("Monthly");
-  const [message, setMessage] = useState("");
-  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { content, loadingContent, error } = useContent();
+  const [activePurchase, setActivePurchase] = useState(null);
+  const [message, setMessage] = useState({err: "", success: ""});
 
-  const handleSubscribe = async () => {
+  const handleSubscribe = async (selectedPlan) => {
   if (!user) {
-    setMessage("You must be logged in to subscribe.");
+    setMessage({err: "You must be logged in to subscribe."});
     return;
   }
 
-  const startDate = new Date();
-  const endDate = new Date();
-
-  // Set duration based on selected plan
-  switch (plan) {
-    case "Monthly":
-      endDate.setMonth(endDate.getMonth() + 1);
-      break;
-    case "3-Months":
-      endDate.setMonth(endDate.getMonth() + 3);
-      break;
-    case "Annually":
-      endDate.setFullYear(endDate.getFullYear() + 1);
-      break;
-    default:
-      endDate.setMonth(endDate.getMonth() + 1);
-  }
-
-  const payload = {
-    uid: user.uid,
-    subscription: {
-      plan,
-      startDate: startDate.toISOString().split("T")[0],
-      endDate: endDate.toISOString().split("T")[0],
-    },
-  };
-
   try {
-    const res = await fetch("https://mumbossador.com/api/update_subscription.php", {
+    setMessage({err: "", success: ""});
+    setActivePurchase(selectedPlan); // Track which plan is being purchased
+
+    const res = await fetch("https://mumbossador.com/api/create_checkout_session.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ uid: user.uid, plan: selectedPlan })
     });
 
     const data = await res.json();
+    console.log("Stripe session response:", data);
 
-    if (data.status === "success") {
-      updateSubscription(payload.subscription);
-      navigate("/");
+    if (data.url) {
+    window.location.href = data.url;
     } else {
-      setMessage(data.message || "Subscription failed");
+      setMessage({err: `${data.error} || Unable to start checkout`});
     }
   } catch (err) {
-    setMessage("Something went wrong. Please try again.");
+    console.error(err);
+    setMessage({err: "Something went wrong. Please try again."});
+  } finally {
+    setActivePurchase(null); // Reset when done
   }
-};
+  };
+
+
+  if (loadingContent) return <Preloader />;
+  if (error) return <NoContent />
 
   return (
     <main>
       <section>
-      <div className="subscribe-page">
-      <h2>Choose a Subscription Plan</h2>
-      <select value={plan} onChange={(e) => setPlan(e.target.value)}>
-        <option value="Monthly">Monthly</option>
-        <option value="3-Months">3-Months</option>
-        <option value="Annually">Annually</option>
-      </select>
-      <button onClick={handleSubscribe}>Subscribe</button>
-      {message && <p className="error-message">{message}</p>}
-    </div>
+        <MessageDisplay message={message} setMessage={setMessage}/>
+        <h3 style={{ marginBottom: "20px" }}>{content.subscribeTitle}</h3>
+        <h4>{content.subscribeHint}</h4>
+        <div className="subscribe-page">
+          <p>{content.subscribeBody}</p>
+          <div className="list">
+            <ul>
+              {content.whatToBenefit.slice(0,5).map((list, idx) => <li key={idx}>{list}</li>)}
+            </ul>
+            <ul>
+              {content.whatToBenefit.slice(5).map((list, idx) => <li key={idx}>{list}</li>)}
+            </ul>
+          </div>
+          <div className="plans-container">
+            {content.subscriptionPlans.map((plan) => (
+              <div key={plan.name} className="plan-box">
+                <div className="plan-content">
+                  <h4>{plan.name}</h4>
+                  <p style={{fontSize: "12px"}}>{plan.description}</p>
+                  <div className="discount">
+                    <p>£{plan.originalPrice}</p>
+                    <span>{plan.discount}</span>
+                  </div>
+                  <p className="price">£{plan.price}</p>
+                  <button
+                    className="purchase"
+                    onClick={() => handleSubscribe(plan.name)}
+                    disabled={activePurchase === plan.name? true : false}
+                  >
+                      {activePurchase === plan.name ? (
+                        <>
+                          <span className="spinner" /> Purchasing...
+                        </>
+                      ) : (
+                        "Purchase"
+                      )}
+                  </button>
+
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
       </section>
-
     </main>
-
   );
 }

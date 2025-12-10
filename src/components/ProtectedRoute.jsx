@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import Preloader from "./Preloader";
 
 export default function ProtectedRoute({ children }) {
-  const { user, loading } = useAuth();
+  const { user, loading, setUser } = useAuth();
 
   if (loading) {
     return <Preloader />;

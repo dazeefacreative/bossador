@@ -3,12 +3,12 @@ import logo from "../assets/icons/m-motif.png";
 
 export default function Preloader() {
   const preloaderStyle = {
-    position: "fixed",
+    position: "absolute",
     top: 0,
     left: 0,
     width: "100%",
     height: "100%",
-    background: "var(--background)",
+    background: "white",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -31,9 +31,9 @@ export default function Preloader() {
   return (
     <>
       <style>{keyframes}</style>
-      <section style={preloaderStyle}>
+      <main style={preloaderStyle}>
         <img src={logo} alt="Loading..." style={logoStyle} />
-      </section>
+      </main>
     </>
   );
 }
