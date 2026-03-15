@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Bossador</title>
+  <meta name="description" content="Bossador's Privacy Policy. Learn how we collect, use, and protect your personal data in accordance with UK GDPR." />
+    <style>
+    @font-face { font-family:'OrangeAvenue'; src:url('/fonts/OrangeAvenue.woff2') format('woff2'); font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root {
+      --espresso-brown: #3D1D19;
+      --cherry-red: #8B0000;
+      --gold: #D4AF37;
+      --dusty-rose: #F4C2C2;
+      --ivory: #F8F4E3;
+      --text: var(--espresso-brown);
+      --background: var(--ivory);
+      --font-display: 'OrangeAvenue', Georgia, serif;
+      --font-sans: 'Lufga', ui-sans-serif, system-ui, sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-sans);background:var(--ivory);color:var(--text);line-height:1.7}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5rem;background:rgba(248,244,227,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,0.2)}
+    .nav-logo {
+      width: 140px;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--espresso-brown);
+      text-decoration: none;
+    }    .nav-logo span{color:var(--cherry)}
+    .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+    .nav-links a{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text);opacity:0.45;text-decoration:none;transition:opacity .2s}
+    .nav-links a:hover{opacity:1}
+    .nav-links a.active{opacity:1;color:var(--cherry);border-bottom:1px solid var(--cherry);padding-bottom:2px}
+
+    /* HERO */
+    .legal-hero{background:var(--espresso-brown);padding:4rem 5rem 3.5rem;position:relative;overflow:hidden}
+    .legal-hero::before{content:'§';position:absolute;font-family:var(--font-display);font-size:28rem;color:rgba(212,175,55,0.05);right:2rem;top:-4rem;pointer-events:none;line-height:1}
+    .legal-hero-inner{position:relative;z-index:2}
+    .legal-eyebrow{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.7rem}
+    .legal-eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+    .legal-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);color:var(--ivory);line-height:1.05;margin-bottom:1rem}
+    .legal-hero h1 span{color:var(--dusty-rose)}
+    .legal-meta{font-size:0.78rem;color:var(--ivory);opacity:0.35;letter-spacing:0.05em}
+
+    /* BODY LAYOUT */
+    .legal-body{display:grid;grid-template-columns:220px 1fr;max-width:1100px;margin:0 auto;padding:4rem 2rem;gap:4rem;align-items:start}
+
+    /* TOC */
+    .toc{position:sticky;top:90px}
+    .toc-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:0.1rem}
+    .toc-list a{font-size:0.78rem;color:var(--text);opacity:0.45;text-decoration:none;padding:0.3rem 0 0.3rem 0.75rem;display:block;border-left:2px solid transparent;transition:opacity .2s,border-color .2s}
+    .toc-list a:hover{opacity:1;border-left-color:var(--gold)}
+
+    /* CONTENT */
+    .legal-content{min-width:0}
+    h2[id],h3[id]{scroll-margin-top:100px}
+
+    .legal-content h2{font-family:var(--font-display);font-size:1.8rem;color:var(--text);margin-bottom:0;padding-top:3rem}
+    .legal-content h2:first-child{padding-top:0}
+    .section-divider{width:40px;height:2px;background:var(--gold);margin:0.5rem 0 1.2rem}
+    .legal-content h3{font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cherry);margin:1.8rem 0 0.5rem}
+    .legal-content p{font-size:0.92rem;font-weight:300;line-height:1.85;color:var(--text);opacity:0.8;margin-bottom:1rem}
+    .legal-content ul{list-style:none;margin:0.4rem 0 1.2rem;padding:0}
+    .legal-content ul li{font-size:0.92rem;font-weight:300;line-height:1.75;color:var(--text);opacity:0.8;padding:0.2rem 0 0.2rem 1.2rem;position:relative}
+    .legal-content ul li::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:0.5rem;top:0.55rem}
+    .legal-highlight{background:rgba(212,175,55,0.08);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:1rem 1.2rem;margin:1.5rem 0}
+    .legal-highlight p{margin-bottom:0;font-size:0.85rem}
+    .contact-box{background:var(--text);border-radius:8px;padding:1.8rem 2rem;margin-top:3rem}
+    .contact-box p{color:var(--ivory)!important;opacity:0.7!important;font-size:0.85rem!important}
+    .contact-box a{color:var(--dusty-rose);text-decoration:none}
+    .contact-box-title{font-family:var(--font-display);font-size:1.1rem;color:var(--ivory)!important;opacity:1!important;margin-bottom:0.5rem!important}
+
+    /* FOOTER */
+    footer{padding:2rem 5rem;background:var(--text);display:flex;align-items:center;justify-content:space-between;margin-top:6rem}
+    .footer-logo {
+      width: 100px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+    .nav-cta {
+      opacity: 1 !important;
+      background: var(--espresso-brown) !important;
+      color: var(--ivory) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--cherry-red) !important; }
+    .footer-logo span{color:var(--dusty-rose)}
+    .footer-links{display:flex;gap:2rem;list-style:none}
+    .footer-links a{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ivory);text-decoration:none;opacity:0.38;transition:opacity .2s}
+    .footer-links a:hover{opacity:1}
+    .footer-copy{font-size:0.7rem;color:var(--ivory);opacity:0.28}
+
+    @media(max-width:768px){
+      nav,.legal-hero{padding-left:1.5rem;padding-right:1.5rem}
+      .legal-body{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}
+      .toc{display:none}
+      footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+<a href="/" class="nav-logo"><img src="bossador-logo2.png" /></a>
+<ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="/privacy">Privacy</a></li>
+    <li><a href="/dashboard" class="nav-cta">Sign In</a></li>
+</ul>
+</nav>
+
+<div class="legal-hero">
+  <div class="legal-hero-inner">
+    <div class="legal-eyebrow">Legal</div>
+    <h1>Privacy <span>Policy</span></h1>
+    <p class="legal-meta">Bossador — The Awaken Circle &nbsp;·&nbsp; Effective: 15 March 2026 &nbsp;·&nbsp; Governed by the laws of England &amp; Wales</p>
+  </div>
+</div>
+
+<div class="legal-body">
+  <aside class="toc">
+    <div class="toc-label">On this page</div>
+    <ul class="toc-list">
+      <li><a href="#p1">Who We Are</a></li>
+      <li><a href="#p2">Data We Collect</a></li>
+      <li><a href="#p3">How We Use Your Data</a></li>
+      <li><a href="#p4">Data Sharing</a></li>
+      <li><a href="#p5">Data Retention</a></li>
+      <li><a href="#p6">Your Rights (UK GDPR)</a></li>
+      <li><a href="#p7">Cookies</a></li>
+      <li><a href="#p8">Security</a></li>
+      <li><a href="#p9">Children</a></li>
+      <li><a href="#p10">Changes</a></li>
+      <li><a href="#p11">Contact Us</a></li>
+    </ul>
+  </aside>
+
+  <main class="legal-content">
+
+    <h2 id="p1">Who We Are</h2>
+    <div class="section-divider"></div>
+    <p>Bossador ("we", "us", "our") is a private community platform operated by Bossador — The Awaken Circle, a company registered in England and Wales. Our platform is available at <strong>bossador.mumbossador.com</strong> and is designed exclusively as a networking and community space for women.</p>
+    <p>We are the data controller for all personal data collected through the platform. This Privacy Policy explains what data we collect, why we collect it, and how we protect it, in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+
+    <h2 id="p2">Data We Collect</h2>
+    <div class="section-divider"></div>
+    <h3>Information you provide directly</h3>
+    <ul>
+      <li><strong>Name and email address</strong> — collected at registration and used to identify your account</li>
+      <li><strong>Profile photo</strong> — uploaded voluntarily to personalise your community profile</li>
+      <li><strong>Payment information</strong> — collected to process subscription payments; card details are handled by our payment processor and are never stored on our servers</li>
+      <li>Any additional information you choose to add to your profile (bio, location, professional background)</li>
+    </ul>
+    <h3>Information collected automatically</h3>
+    <ul>
+      <li><strong>Usage and analytics data</strong> — pages visited, features used, session duration, and interactions within the platform</li>
+      <li>Device type, browser, operating system, and IP address</li>
+      <li>Cookies and similar tracking technologies (see Cookies section below)</li>
+    </ul>
+
+    <h2 id="p3">How We Use Your Data</h2>
+    <div class="section-divider"></div>
+    <p>We use the data we collect for the following purposes, each grounded in a lawful basis under UK GDPR:</p>
+    <ul>
+      <li><strong>To provide the platform</strong> (contractual necessity) — creating and managing your account, processing payments, and delivering the features you sign up for</li>
+      <li><strong>To personalise your experience</strong> (legitimate interest) — showing relevant content, connection suggestions, and community activity based on your profile</li>
+      <li><strong>To communicate with you</strong> (contractual necessity / legitimate interest) — sending service emails, newsletters you subscribe to, and important account notifications</li>
+      <li><strong>To improve the platform</strong> (legitimate interest) — analysing usage patterns to fix bugs, improve features, and understand how members use Bossador</li>
+      <li><strong>To comply with legal obligations</strong> — retaining records as required by UK law and responding to lawful requests from authorities</li>
+    </ul>
+    <div class="legal-highlight">
+      <p><strong>We will never sell your personal data to third parties, use it for advertising purposes unrelated to Bossador, or share it with any organisation outside of what is described in this policy.</strong></p>
+    </div>
+
+    <h2 id="p4">Data Sharing</h2>
+    <div class="section-divider"></div>
+    <p>We do not sell, rent, or trade your personal data. We do not share your data with third-party advertisers, data brokers, or any unrelated organisations.</p>
+    <p>Your data may be accessed only in the following limited circumstances:</p>
+    <ul>
+      <li><strong>Payment processors</strong> — to process subscription fees securely under binding contracts, prohibited from using your data for their own purposes</li>
+      <li><strong>Infrastructure providers</strong> — hosting and cloud services that store data on our behalf under strict data processing agreements</li>
+      <li><strong>Legal requirements</strong> — if we are required by law, court order, or regulatory authority to disclose information</li>
+    </ul>
+
+    <h2 id="p5">Data Retention</h2>
+    <div class="section-divider"></div>
+    <p>We retain your personal data for as long as your account is active or as needed to provide our services. If you close your account, we will delete or anonymise your personal data within 90 days, except where we are required to retain it longer to comply with legal obligations (such as financial records, which we retain for 6 years as required by UK law).</p>
+    <p>Usage and analytics data may be retained in anonymised form for longer periods for platform improvement purposes.</p>
+
+    <h2 id="p6">Your Rights Under UK GDPR</h2>
+    <div class="section-divider"></div>
+    <p>As a UK-based service, you have the following rights regarding your personal data:</p>
+    <ul>
+      <li><strong>Right of access</strong> — request a copy of the personal data we hold about you</li>
+      <li><strong>Right to rectification</strong> — ask us to correct inaccurate or incomplete data</li>
+      <li><strong>Right to erasure</strong> — request deletion of your data ("right to be forgotten"), subject to legal obligations</li>
+      <li><strong>Right to restriction</strong> — ask us to limit how we use your data in certain circumstances</li>
+      <li><strong>Right to data portability</strong> — receive your data in a structured, machine-readable format</li>
+      <li><strong>Right to object</strong> — object to processing based on legitimate interest, including for direct marketing</li>
+      <li><strong>Rights related to automated decision-making</strong> — we do not use solely automated processes to make decisions that significantly affect you</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at <strong>contact@mumbossador.com</strong>. We will respond within 30 days. You also have the right to lodge a complaint with the <strong>Information Commissioner's Office (ICO)</strong> at <a href="https://ico.org.uk" style="color:var(--cherry);">ico.org.uk</a>.</p>
+
+    <h2 id="p7">Cookies</h2>
+    <div class="section-divider"></div>
+    <p>We use cookies and similar technologies to keep you logged in, remember your preferences, and understand how the platform is used. These include:</p>
+    <ul>
+      <li><strong>Essential cookies</strong> — required for the platform to function (authentication, session management)</li>
+      <li><strong>Analytics cookies</strong> — help us understand how members use features so we can improve the experience</li>
+    </ul>
+    <p>You can manage or disable cookies through your browser settings. Disabling essential cookies may affect your ability to use the platform.</p>
+
+    <h2 id="p8">Security</h2>
+    <div class="section-divider"></div>
+    <p>We take the security of your data seriously. We use industry-standard measures including encryption in transit (HTTPS/TLS), secure password hashing, access controls, and regular security reviews. However, no system is completely secure, and we cannot guarantee absolute security of data transmitted over the internet.</p>
+    <p>If you believe your account has been compromised, please contact us immediately at <strong>support@mumbossador.com</strong>.</p>
+
+    <h2 id="p9">Children's Privacy</h2>
+    <div class="section-divider"></div>
+    <p>Bossador is intended for adults aged 18 and over. We do not knowingly collect personal data from anyone under 18. If you believe a minor has registered on our platform, please contact us and we will promptly delete their account and data.</p>
+
+    <h2 id="p10">Changes to This Policy</h2>
+    <div class="section-divider"></div>
+    <p>We may update this Privacy Policy from time to time. When we make material changes, we will notify you by email and display a notice on the platform. The effective date at the top of this page will always reflect the most recent version. Continued use of Bossador after changes take effect constitutes acceptance of the revised policy.</p>
+
+    <h2 id="p11">Contact Us</h2>
+    <div class="section-divider"></div>
+    <div class="contact-box">
+      <p class="contact-box-title">Data Controller</p>
+      <p>Bossador — The Awaken Circle<br/>
+      England &amp; Wales, United Kingdom<br/>
+      General enquiries: <a href="mailto:hello@mumbossador.com">hello@mumbossador.com</a><br/>
+      Support: <a href="mailto:contact@mumbossador.com">contact@mumbossador.com</a><br/>
+      Website: <a href="https://bossador.mumbossador.com">bossador.mumbossador.com</a></p>
+    </div>
+
+  </main>
+</div>
+
+  <!-- FOOTER -->
+<footer>
+  <a href="/" class="footer-logo"><img src="bossador-logo.png" /></a>
+  <ul class="footer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms of Service</a></li>
+    <li><a href="/dashboard">Sign In</a></li>
+  </ul>
+  <span class="footer-copy">© <span id="date"></span> Bossador. All rights reserved.</span>
+</footer>
+<script>
+  const currentYear = new Date().getFullYear()
+  const footerYear = document.getElementById("date").innerHTML=currentYear;
+</script>
+
+</body>
+</html>

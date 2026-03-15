@@ -1,8 +1,10 @@
 export default function NoContent(){
     return(
     <section>
-      <h4>Connection lost</h4>
-      <p>It looks like there is an issue with the connection. Please check your internet connection and try again. If issue persist kindly contact us through email <span className="email"><a href="mailto:hello@mumbossador.com">hello@mumbossador.com</a></span></p>
+      <div className="xl:ml-[260px] xl:px-[100px] py-[50px] px-[5%]">
+      <h4>CError</h4>
+      <p>Something went wrong. Please try again. If issue persist kindly contact us through email <span className="email"><a href="mailto:hello@mumbossador.com">hello@mumbossador.com</a></span></p>
+      </div>
     </section>
     )
 }

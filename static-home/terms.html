@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Bossador</title>
+  <meta name="description" content="Bossador's Terms of Service. The rules and agreement that govern your use of the Bossador community platform." />
+  <style>
+    @font-face { font-family:'OrangeAvenue'; src:url('/fonts/OrangeAvenue.woff2') format('woff2'); font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+    @font-face { font-family:'Lufga'; src:url('/fonts/Lufga-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root {
+      --espresso-brown: #3D1D19;
+      --cherry-red: #8B0000;
+      --gold: #D4AF37;
+      --dusty-rose: #F4C2C2;
+      --ivory: #F8F4E3;
+      --text: var(--espresso-brown);
+      --background: var(--ivory);
+      --font-display: 'OrangeAvenue', Georgia, serif;
+      --font-sans: 'Lufga', ui-sans-serif, system-ui, sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-sans);background:var(--ivory);color:var(--text);line-height:1.7}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5rem;background:rgba(248,244,227,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,0.2)}
+    .nav-logo {
+      width: 140px;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--espresso-brown);
+      text-decoration: none;
+    }    .nav-logo span{color:var(--cherry)}
+    .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+    .nav-links a{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text);opacity:0.45;text-decoration:none;transition:opacity .2s}
+    .nav-links a:hover{opacity:1}
+    .nav-links a.active{opacity:1;color:var(--cherry);border-bottom:1px solid var(--cherry);padding-bottom:2px}
+
+    /* HERO */
+    .legal-hero{background:var(--espresso-brown);padding:4rem 5rem 3.5rem;position:relative;overflow:hidden}
+    .legal-hero::before{content:'§';position:absolute;font-family:var(--font-display);font-size:28rem;color:rgba(212,175,55,0.05);right:2rem;top:-4rem;pointer-events:none;line-height:1}
+    .legal-hero-inner{position:relative;z-index:2}
+    .legal-eyebrow{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.7rem}
+    .legal-eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+    .legal-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);color:var(--ivory);line-height:1.05;margin-bottom:1rem}
+    .legal-hero h1 span{color:var(--dusty-rose)}
+    .legal-meta{font-size:0.78rem;color:var(--ivory);opacity:0.35;letter-spacing:0.05em}
+
+    /* BODY LAYOUT */
+    .legal-body{display:grid;grid-template-columns:220px 1fr;max-width:1100px;margin:0 auto;padding:4rem 2rem;gap:4rem;align-items:start}
+
+    /* TOC */
+    .toc{position:sticky;top:90px}
+    .toc-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:0.1rem}
+    .toc-list a{font-size:0.78rem;color:var(--text);opacity:0.45;text-decoration:none;padding:0.3rem 0 0.3rem 0.75rem;display:block;border-left:2px solid transparent;transition:opacity .2s,border-color .2s}
+    .toc-list a:hover{opacity:1;border-left-color:var(--gold)}
+
+    /* CONTENT */
+    .legal-content{min-width:0}
+    h2[id],h3[id]{scroll-margin-top:100px}
+
+    .legal-content h2{font-family:var(--font-display);font-size:1.8rem;color:var(--text);margin-bottom:0;padding-top:3rem}
+    .legal-content h2:first-child{padding-top:0}
+    .section-divider{width:40px;height:2px;background:var(--gold);margin:0.5rem 0 1.2rem}
+    .legal-content h3{font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cherry);margin:1.8rem 0 0.5rem}
+    .legal-content p{font-size:0.92rem;font-weight:300;line-height:1.85;color:var(--text);opacity:0.8;margin-bottom:1rem}
+    .legal-content ul{list-style:none;margin:0.4rem 0 1.2rem;padding:0}
+    .legal-content ul li{font-size:0.92rem;font-weight:300;line-height:1.75;color:var(--text);opacity:0.8;padding:0.2rem 0 0.2rem 1.2rem;position:relative}
+    .legal-content ul li::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:0.5rem;top:0.55rem}
+    .legal-highlight{background:rgba(212,175,55,0.08);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:1rem 1.2rem;margin:1.5rem 0}
+    .legal-highlight p{margin-bottom:0;font-size:0.85rem}
+    .contact-box{background:var(--text);border-radius:8px;padding:1.8rem 2rem;margin-top:3rem}
+    .contact-box p{color:var(--ivory)!important;opacity:0.7!important;font-size:0.85rem!important}
+    .contact-box a{color:var(--dusty-rose);text-decoration:none}
+    .contact-box-title{font-family:var(--font-display);font-size:1.1rem;color:var(--ivory)!important;opacity:1!important;margin-bottom:0.5rem!important}
+
+    /* FOOTER */
+    footer{padding:2rem 5rem;background:var(--text);display:flex;align-items:center;justify-content:space-between;margin-top:6rem}
+    .footer-logo {
+      width: 100px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+    .nav-cta {
+      opacity: 1 !important;
+      background: var(--espresso-brown) !important;
+      color: var(--ivory) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--cherry-red) !important; }
+    .footer-logo span{color:var(--dusty-rose)}
+    .footer-links{display:flex;gap:2rem;list-style:none}
+    .footer-links a{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ivory);text-decoration:none;opacity:0.38;transition:opacity .2s}
+    .footer-links a:hover{opacity:1}
+    .footer-copy{font-size:0.7rem;color:var(--ivory);opacity:0.28}
+
+    @media(max-width:768px){
+      nav,.legal-hero{padding-left:1.5rem;padding-right:1.5rem}
+      .legal-body{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}
+      .toc{display:none}
+      footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+<a href="/" class="nav-logo"><img src="bossador-logo2.png" /></a>
+<ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="/privacy">Privacy</a></li>
+    <li><a href="/dashboard" class="nav-cta">Sign In</a></li>
+</ul>
+</nav>
+
+<div class="legal-hero">
+  <div class="legal-hero-inner">
+    <div class="legal-eyebrow">Legal</div>
+    <h1>Terms of <span>Service</span></h1>
+    <p class="legal-meta">Bossador — The Awaken Circle &nbsp;·&nbsp; Effective: 15 March 2026 &nbsp;·&nbsp; Governed by the laws of England &amp; Wales</p>
+  </div>
+</div>
+
+<div class="legal-body">
+  <aside class="toc">
+    <div class="toc-label">On this page</div>
+    <ul class="toc-list">
+      <li><a href="#t1">Acceptance</a></li>
+      <li><a href="#t2">Eligibility</a></li>
+      <li><a href="#t3">Your Account</a></li>
+      <li><a href="#t4">Subscriptions & Payments</a></li>
+      <li><a href="#t5">Acceptable Use</a></li>
+      <li><a href="#t6">Content & IP</a></li>
+      <li><a href="#t7">Community Standards</a></li>
+      <li><a href="#t8">Disclaimers</a></li>
+      <li><a href="#t9">Limitation of Liability</a></li>
+      <li><a href="#t10">Termination</a></li>
+      <li><a href="#t11">Governing Law</a></li>
+      <li><a href="#t12">Contact</a></li>
+    </ul>
+  </aside>
+
+  <main class="legal-content">
+
+    <h2 id="t1">Acceptance of Terms</h2>
+    <div class="section-divider"></div>
+    <p>By accessing or using Bossador ("the Platform"), you agree to be bound by these Terms of Service ("Terms") and our <a href="/privacy" style="color:var(--cherry);">Privacy Policy</a>. If you do not agree to these Terms, you must not access or use the Platform.</p>
+    <p>These Terms constitute a legally binding agreement between you and Bossador — The Awaken Circle, a company registered in England and Wales. These Terms are governed by the laws of England and Wales.</p>
+
+    <h2 id="t2">Eligibility</h2>
+    <div class="section-divider"></div>
+    <p>To use Bossador, you must:</p>
+    <ul>
+      <li>Be at least 18 years of age</li>
+      <li>Be a human individual — accounts registered by bots or automated means are not permitted</li>
+      <li>Have the legal capacity to enter into a binding contract</li>
+      <li>Not be prohibited from using our services under any applicable laws</li>
+    </ul>
+    <p>Bossador is a community platform designed for women. By registering, you confirm that you meet our community eligibility criteria.</p>
+
+    <h2 id="t3">Your Account</h2>
+    <div class="section-divider"></div>
+    <h3>Registration</h3>
+    <p>You must provide accurate, current, and complete information when creating an account. You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.</p>
+    <h3>Account security</h3>
+    <p>You agree to notify us immediately at <strong>support@mumbossador.com</strong> if you suspect any unauthorised access to your account. We are not liable for any loss or damage arising from your failure to keep your credentials secure.</p>
+    <h3>One account per person</h3>
+    <p>Each person may hold only one active account. Creating multiple accounts is not permitted and may result in all accounts being suspended.</p>
+
+    <h2 id="t4">Subscriptions & Payments</h2>
+    <div class="section-divider"></div>
+    <h3>Subscription plans</h3>
+    <p>Access to certain features of Bossador requires a paid subscription. Subscription plans, pricing, and included features are described on the Platform and may be updated from time to time.</p>
+    <h3>Billing</h3>
+    <p>Subscriptions are billed on the cycle selected at purchase (monthly or annually). By subscribing, you authorise us to charge your payment method on a recurring basis until you cancel.</p>
+    <h3>Cancellation</h3>
+    <p>You may cancel your subscription at any time through your account settings. Cancellation takes effect at the end of your current billing period. We do not provide refunds for partial subscription periods, except as required by UK consumer law.</p>
+    <h3>Price changes</h3>
+    <p>We will give you at least 30 days' notice before changing subscription prices. Continued use of the Platform after a price change constitutes acceptance of the new pricing.</p>
+    <div class="legal-highlight">
+      <p><strong>UK Consumer Rights:</strong> If you are a consumer in the UK, you may have a 14-day right to cancel a new subscription under the Consumer Contracts Regulations 2013, unless you have already begun accessing the service. By activating your subscription, you agree to waive this cancellation right in respect of digital content you have already accessed.</p>
+    </div>
+
+    <h2 id="t5">Acceptable Use</h2>
+    <div class="section-divider"></div>
+    <p>You agree not to use the Platform to:</p>
+    <ul>
+      <li>Harass, abuse, threaten, or harm any other member or person</li>
+      <li>Post or share content that is unlawful, defamatory, obscene, or discriminatory</li>
+      <li>Impersonate any person or entity or misrepresent your affiliation</li>
+      <li>Spam, solicit, or advertise products and services without prior consent</li>
+      <li>Scrape, harvest, or extract data from the Platform by automated means</li>
+      <li>Attempt to gain unauthorised access to any part of the Platform or its systems</li>
+      <li>Upload viruses or malicious code</li>
+      <li>Violate any applicable laws or regulations</li>
+    </ul>
+    <p>We reserve the right to remove content and suspend or terminate accounts that violate these rules, at our sole discretion and without prior notice.</p>
+
+    <h2 id="t6">Content & Intellectual Property</h2>
+    <div class="section-divider"></div>
+    <h3>Our content</h3>
+    <p>All content on the Platform created by Bossador — including the design, text, graphics, logos, course materials, newsletters, and exclusive content — is owned by or licensed to Bossador and is protected by copyright and intellectual property laws. You may not reproduce, distribute, or create derivative works from our content without prior written permission.</p>
+    <h3>Your content</h3>
+    <p>You retain ownership of content you post on the Platform (profile information, posts, messages). By posting content, you grant Bossador a non-exclusive, royalty-free, worldwide licence to use, display, and distribute that content within the Platform for the purposes of operating the service.</p>
+    <p>You are responsible for ensuring that any content you post does not infringe the rights of third parties.</p>
+
+    <h2 id="t7">Community Standards</h2>
+    <div class="section-divider"></div>
+    <p>Bossador is a private, values-led community for women. All members are expected to treat each other with respect, integrity, and kindness. We are committed to maintaining a safe, inclusive, and supportive environment.</p>
+    <p>We reserve the right to remove any member who, in our reasonable judgement, compromises the safety, integrity, or culture of the community — including conduct outside the Platform that we become aware of.</p>
+
+    <h2 id="t8">Disclaimers</h2>
+    <div class="section-divider"></div>
+    <p>The Platform is provided "as is" and "as available". We do not warrant that the Platform will be uninterrupted, error-free, or free of viruses. We make no warranties, express or implied, regarding the accuracy or completeness of any content on the Platform.</p>
+    <p>Content shared by members, mentors, or coaches on the Platform is for informational and community purposes only and does not constitute professional legal, financial, medical, or therapeutic advice.</p>
+
+    <h2 id="t9">Limitation of Liability</h2>
+    <div class="section-divider"></div>
+    <p>To the fullest extent permitted by UK law, Bossador shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, the Platform.</p>
+    <p>Our total liability to you for any claim arising from these Terms or your use of the Platform shall not exceed the total subscription fees you paid to us in the 12 months preceding the claim.</p>
+    <p>Nothing in these Terms limits our liability for death or personal injury caused by negligence, fraud, or any other liability that cannot be excluded under UK law.</p>
+
+    <h2 id="t10">Termination</h2>
+    <div class="section-divider"></div>
+    <p>You may close your account at any time by contacting us at <strong>support@mumbossador.com</strong>. We may suspend or terminate your account at any time for breach of these Terms, with or without prior notice.</p>
+    <p>On termination, your right to access the Platform ceases immediately. Sections of these Terms that by their nature should survive termination (including intellectual property, disclaimers, and limitation of liability) will continue to apply.</p>
+
+    <h2 id="t11">Governing Law & Disputes</h2>
+    <div class="section-divider"></div>
+    <p>These Terms are governed by and construed in accordance with the laws of England and Wales. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+    <p>We encourage you to contact us first to resolve any dispute informally. You may also be entitled to use alternative dispute resolution (ADR) as an alternative to court proceedings.</p>
+
+    <h2 id="t12">Contact</h2>
+    <div class="section-divider"></div>
+    <div class="contact-box">
+      <p class="contact-box-title">Bossador — The Awaken Circle</p>
+      <p>England &amp; Wales, United Kingdom<br/>
+      General enquiries: <a href="mailto:hello@mumbossador.com">hello@mumbossador.com</a><br/>
+      Support: <a href="mailto:contact@mumbossador.com">contact@mumbossador.com</a><br/>
+      Website: <a href="https://bossador.mumbossador.com">bossador.mumbossador.com</a></p>
+    </div>
+
+  </main>
+</div>
+
+  <!-- FOOTER -->
+<footer>
+  <a href="/" class="footer-logo"><img src="bossador-logo.png" /></a>
+  <ul class="footer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms of Service</a></li>
+    <li><a href="/dashboard">Sign In</a></li>
+  </ul>
+  <span class="footer-copy">© <span id="date"></span> Bossador. All rights reserved.</span>
+</footer>
+<script>
+  const currentYear = new Date().getFullYear()
+  const footerYear = document.getElementById("date").innerHTML=currentYear;
+</script>
+
+</body>
+</html>

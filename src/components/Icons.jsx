@@ -6,22 +6,26 @@ import { GoTrash } from "react-icons/go";
 import { LiaUserEditSolid } from "react-icons/lia";
 import { CiEdit } from "react-icons/ci";
 import { LuSearch } from "react-icons/lu";
-import { RxDashboard } from "react-icons/rx";
+import { MdOutlineDashboardCustomize } from "react-icons/md";
 import { MdPostAdd } from "react-icons/md";
-import { PiChalkboardTeacher } from "react-icons/pi";
+import { MdOutlineVoiceChat } from "react-icons/md";
 import { GoCreditCard } from "react-icons/go";
 import { LiaToolsSolid } from "react-icons/lia";
-import { PiChatCircleTextLight } from "react-icons/pi";
+import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { FiShoppingCart } from "react-icons/fi";
 import { HiOutlineNewspaper } from "react-icons/hi2";
-import { IoHelpCircleOutline } from "react-icons/io5";
+import { MdOutlineLiveHelp } from "react-icons/md";
+import { MdOutlineMenu } from "react-icons/md";
+import { IoMdClose } from "react-icons/io";
+import { MdOutlinePrivacyTip } from "react-icons/md";
+import { MdOutlineCookie } from "react-icons/md";
 
 export const icons = {
-    dashboard: <RxDashboard/>,
+    dashboard: <MdOutlineDashboardCustomize/>,
     blog: <MdPostAdd/>,
-    mentorship: <PiChalkboardTeacher/>,
+    mentorship: <MdOutlineVoiceChat/>,
     tool: <LiaToolsSolid/>,
-    consultant: <PiChatCircleTextLight/>,
+    consultant: <IoChatbubbleEllipsesOutline/>,
     email: <MdEmail className="inputIcon"/>,
     user: <FaRegUser className="inputIcon"/>,
     password: <RiLockPasswordLine className="inputIcon"/>,
@@ -33,5 +37,9 @@ export const icons = {
     search: <LuSearch/>,
     shop: <FiShoppingCart/>,
     newspaper: <HiOutlineNewspaper/>,
-    help: <IoHelpCircleOutline/>
+    help: <MdOutlineLiveHelp/>,
+    menu: <MdOutlineMenu/>,
+    close: <IoMdClose/>,
+    privacy: <MdOutlinePrivacyTip/>,
+    cookie: <MdOutlineCookie/>
 }

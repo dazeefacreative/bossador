@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bossador Circle - for Women Who Lead</title>
+  <link rel="icon" href="bossador.svg" />
+  <meta name="description" content="Bossador is a private community and networking dashboard built exclusively for women who lead, build, and grow together." />
+
+  <style>
+    @font-face {
+      font-family: 'OrangeAvenue';
+      src: url('/fonts/OrangeAvenue.woff2') format('woff2'),
+           url('/fonts/OrangeAvenue.woff') format('woff');
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Lufga';
+      src: url('/fonts/Lufga-Light.woff2') format('woff2');
+      font-weight: 300; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Lufga';
+      src: url('/fonts/Lufga-Regular.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Lufga';
+      src: url('/fonts/Lufga-Medium.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+    }
+  </style>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso-brown: #3D1D19;
+      --cherry-red: #8B0000;
+      --gold: #D4AF37;
+      --dusty-rose: #F4C2C2;
+      --ivory: #F8F4E3;
+      --text: var(--espresso-brown);
+      --background: var(--ivory);
+      --font-display: 'OrangeAvenue', Georgia, serif;
+      --font-sans: 'Lufga', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.3rem 5rem;
+      background: rgba(248, 244, 227, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .nav-logo {
+      width: 140px;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--espresso-brown);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--espresso-brown);
+      text-decoration: none;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      opacity: 1 !important;
+      background: var(--espresso-brown) !important;
+      color: var(--ivory) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--cherry-red) !important; }
+
+    /* ── HERO — centered layout ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 4rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Soft radial glows */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(244, 194, 194, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.1s;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 6.5rem);
+      line-height: 1.0;
+      color: var(--espresso-brown);
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.2s;
+    }
+    h1.hero-title em {
+      font-style: normal;
+      color: var(--cherry-red);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--espresso-brown);
+      opacity: 0.58;
+      max-width: 560px;
+      margin: 0 auto 2.4rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.3s;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.4s;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--espresso-brown);
+      color: var(--ivory);
+      text-decoration: none;
+      padding: 0.9rem 2.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+    .btn-primary:hover {
+      background: var(--cherry-red);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 0, 0, 0.25);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--espresso-brown);
+      opacity: 0.45;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-ghost:hover { opacity: 1; }
+    .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+    .btn-ghost:hover::after { transform: translateX(5px); }
+
+    /* ── BROWSER MOCKUP ── */
+    .mockup-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1060px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1s cubic-bezier(0.22,1,0.36,1) forwards 0.55s;
+    }
+
+    /* Glow behind mockup */
+    .mockup-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -30px -40px;
+      background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .browser-frame {
+      background: #2A1F1D;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.2),
+        0 40px 80px rgba(61, 29, 25, 0.28),
+        0 10px 30px rgba(61, 29, 25, 0.15);
+    }
+
+    /* Browser chrome bar */
+    .browser-chrome {
+      background: #1E1410;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .browser-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .dot-red   { background: #FF5F57; }
+    .dot-amber { background: #FFBD2E; }
+    .dot-green { background: #28CA41; }
+
+    .browser-url {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 5px;
+      padding: 0.3rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .url-lock {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .url-text {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.02em;
+    }
+
+    /* Dashboard screenshot */
+    .browser-screen {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 580px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* Fade-out bottom so it blends */
+    .browser-fade {
+      height: 80px;
+      margin-top: -80px;
+      background: linear-gradient(to bottom, transparent, var(--ivory));
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ── FLOATING PILLS ── */
+    .float-pill {
+      position: absolute;
+      background: var(--ivory);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 40px;
+      padding: 0.6rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--espresso-brown);
+      white-space: nowrap;
+      box-shadow: 0 8px 28px rgba(61, 29, 25, 0.13), 0 2px 8px rgba(61,29,25,0.06);
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .float-pill-icon {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .float-pill-text { line-height: 1.2; }
+    .float-pill-label {
+      font-size: 0.62rem;
+      opacity: 0.45;
+      display: block;
+      letter-spacing: 0.04em;
+    }
+    .float-pill-value {
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: block;
+      color: var(--espresso-brown);
+    }
+
+    /* live green dot */
+    .live-pip {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4CAF7D;
+      flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,125,0.5); }
+      50%       { box-shadow: 0 0 0 5px rgba(76,175,125,0); }
+    }
+
+    /* pill positions — relative to .mockup-wrap */
+    .pill-online {
+      top: 80px;
+      left: -30px;
+      animation-delay: 0.75s;
+      animation-name: fadeUp, floatA;
+      animation-duration: 0.7s, 5s;
+      animation-timing-function: cubic-bezier(0.22,1,0.36,1), ease-in-out;
+      animation-fill-mode: forwards, none;
+      animation-delay: 0.75s, 1.5s;
+      animation-iteration-count: 1, infinite;
+    }
+    .pill-connection {
+      top: 55%;
+      right: -30px;
+      animation-delay: 0.95s;
+      animation-name: fadeUp, floatB;
+      animation-duration: 0.7s, 6s;
+      animation-timing-function: cubic-bezier(0.22,1,0.36,1), ease-in-out;
+      animation-fill-mode: forwards, none;
+      animation-delay: 0.95s, 1.7s;
+      animation-iteration-count: 1, infinite;
+    }
+    .pill-dashboard {
+      bottom: 110px;
+      left: -24px;
+      animation-delay: 1.1s;
+      animation-name: fadeUp, floatC;
+      animation-duration: 0.7s, 7s;
+      animation-timing-function: cubic-bezier(0.22,1,0.36,1), ease-in-out;
+      animation-fill-mode: forwards, none;
+      animation-delay: 1.1s, 1.9s;
+      animation-iteration-count: 1, infinite;
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-9px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-12px); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 960px) {
+      .float-pill { display: none; }
+    }
+
+    /* Social proof strip */
+    .proof-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.8s;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--espresso-brown);
+      opacity: 0.45;
+    }
+
+    .proof-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .proof-divider {
+      width: 1px; height: 16px;
+      background: rgba(61,29,25,0.15);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--espresso-brown);
+      padding: 0.9rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--ivory);
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .marquee-sep { color: var(--gold); opacity: 0.7; font-size: 0.7rem; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── FEATURES ── */
+    .features { padding: 8rem 7rem; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 22px; height: 1px;
+      background: var(--gold); display: block;
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+      line-height: 1.06;
+      color: var(--espresso-brown);
+      max-width: 520px;
+      margin-bottom: 4rem;
+    }
+    h2.section-title em { font-style: normal; color: var(--cherry-red); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-item {
+      padding: 2.2rem;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 6px;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .feature-item:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 40px rgba(61, 29, 25, 0.07);
+      transform: translateY(-4px);
+    }
+    .feature-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--espresso-brown);
+      margin-bottom: 0.6rem;
+    }
+    .feature-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--espresso-brown);
+      opacity: 0.55;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      padding: 8rem 7rem;
+      background: var(--espresso-brown);
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 36rem;
+      color: rgba(212, 175, 55, 0.05);
+      top: -80px; left: 20px;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .quote-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 1.8rem;
+    }
+    blockquote.quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.8rem);
+      line-height: 1.3;
+      color: var(--ivory);
+      margin-bottom: 2rem;
+    }
+    blockquote.quote-text em { font-style: normal; color: var(--dusty-rose); }
+    .quote-author {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.65;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 9rem 7rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(244, 194, 194, 0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 2; }
+    h2.cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      line-height: 1.0;
+      color: var(--espresso-brown);
+      margin-bottom: 1.2rem;
+    }
+    h2.cta-title em { font-style: normal; color: var(--cherry-red); }
+    .cta-gold-line {
+      display: block;
+      width: 50px; height: 2px;
+      background: var(--gold);
+      margin: 0 auto 2.5rem;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--espresso-brown);
+      opacity: 0.52;
+      max-width: 400px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 7rem;
+      background: var(--espresso-brown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      width: 100px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0.75;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    .footer-logo span { color: var(--dusty-rose); }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0.38;
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--ivory);
+      opacity: 0.28;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 2rem 4rem; }
+      .features { padding: 5rem 2rem; }
+      .features-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .quote-section { padding: 5rem 2rem; }
+      .cta-section { padding: 5rem 2rem; }
+      footer { padding: 2rem; flex-direction: column; gap: 1.2rem; text-align: center; }
+      .proof-strip { flex-wrap: wrap; gap: 1rem; }
+      .proof-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo"><img src="bossador-logo2.png" /></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/dashboard" class="nav-cta">Sign In</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+
+    <div class="hero-eyebrow">The private circle for women who lead</div>
+
+    <h1 class="hero-title">
+      Connect. Grow.<br/><em>Rise together.</em>
+    </h1>
+
+    <p class="hero-subtitle">
+      Bossador is a private community dashboard built exclusively for women to network, access exclusive content, find mentors, and build alongside peers who understand the journey.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/dashboard" class="btn-primary">Join the Circle</a>
+      <a href="#features" class="btn-ghost">See what's inside</a>
+    </div>
+
+    <!-- Browser mockup -->
+    <div class="mockup-wrap">
+
+      <!-- Pill 1: 24 women online — top left -->
+      <div class="float-pill pill-online">
+        <span class="live-pip"></span>
+        <div class="float-pill-text">
+          <span class="float-pill-label">Right now</span>
+          <span class="float-pill-value">24 women online</span>
+        </div>
+      </div>
+
+      <!-- Pill 2: New connection request — middle right -->
+      <div class="float-pill pill-connection">
+        <div class="float-pill-icon" style="background: rgba(244,194,194,0.35);">👋</div>
+        <div class="float-pill-text">
+          <span class="float-pill-label">Just now</span>
+          <span class="float-pill-value">New connection request</span>
+        </div>
+      </div>
+
+      <!-- Pill 3: Your dashboard — bottom left -->
+      <div class="float-pill pill-dashboard">
+        <div class="float-pill-icon" style="background: rgba(212,175,55,0.18);">✦</div>
+        <div class="float-pill-text">
+          <span class="float-pill-label">Everything in one place</span>
+          <span class="float-pill-value">Your dashboard</span>
+        </div>
+      </div>
+
+      <div class="browser-frame">
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <div class="browser-dot dot-red"></div>
+            <div class="browser-dot dot-amber"></div>
+            <div class="browser-dot dot-green"></div>
+          </div>
+          <div class="browser-url">
+            <span class="url-lock">🔒</span>
+            <span class="url-text">bossador.mumbossador.com/dashboard</span>
+          </div>
+        </div>
+        <img
+          src="dashboard.png"
+          alt="Bossador Dashboard — your private community space"
+          class="browser-screen"
+        />
+      </div>
+      <div class="browser-fade"></div>
+    </div>
+
+    <!-- Social proof -->
+    <div class="proof-strip">
+      <div class="proof-item"><span class="proof-dot"></span>1,200+ women members</div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><span class="proof-dot"></span>80+ active circles</div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><span class="proof-dot"></span>Mentorship &amp; coaching</div>
+      <div class="proof-divider"></div>
+      <div class="proof-item"><span class="proof-dot"></span>Exclusive content &amp; events</div>
+    </div>
+
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Community <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Networking <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Mentorship <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Growth <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Leadership <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Connection <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Empowerment <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Bossador <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Community <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Networking <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Mentorship <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Growth <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Leadership <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Connection <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Empowerment <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Bossador <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-eyebrow">What's inside</div>
+    <h2 class="section-title">Everything you need to <em>thrive</em> in community</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🌐</div>
+        <div class="feature-title">Private Networking</div>
+        <p class="feature-desc">Connect with women across industries in a curated, safe space designed for meaningful professional relationships.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-title">Mentorship & Coaching</div>
+        <p class="feature-desc">Find mentors or become one. Get matched with women whose paths align with yours and grow together.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📰</div>
+        <div class="feature-title">Exclusive Content</div>
+        <p class="feature-desc">Access articles, insights, and resources curated specifically for women building businesses and careers.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">Courses & Workshops</div>
+        <p class="feature-desc">Learn from women leaders through live and on-demand workshops covering business, wellness, and leadership.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📬</div>
+        <div class="feature-title">Weekly Newsletter</div>
+        <p class="feature-desc">Stay inspired with a curated newsletter delivering guidance, community highlights, and resources every week.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Consultation</div>
+        <p class="feature-desc">Book one-on-one consultations with experts and community leaders who are here to help you move forward.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="quote-inner">
+      <span class="quote-mark">"</span>
+      <blockquote class="quote-text">
+        When women <em>support each other</em>, incredible things happen — careers accelerate, ideas become businesses, and networks become family.
+      </blockquote>
+      <div class="quote-author">The Bossador Promise</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to join<br/>your <em>circle?</em></h2>
+      <span class="cta-gold-line"></span>
+      <p class="cta-sub">Bossador is where women come to connect, collaborate, and rise together. Your community is waiting.</p>
+      <a href="/dashboard" class="btn-primary">Request Access</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+<footer>
+  <a href="/" class="footer-logo"><img src="bossador-logo.png" /></a>
+  <ul class="footer-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms of Service</a></li>
+    <li><a href="/dashboard">Sign In</a></li>
+  </ul>
+  <span class="footer-copy">© <span id="date"></span> Bossador. All rights reserved.</span>
+</footer>
+<script>
+  const currentYear = new Date().getFullYear()
+  const footerYear = document.getElementById("date").innerHTML=currentYear;
+</script>
+
+</body>
+</html>

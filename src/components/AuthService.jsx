@@ -61,9 +61,6 @@ export async function handleGoogleLogin() {
 
     if (!existingUser) {
 
-      const newImgURL = user.photoURL
-      
-
       await saveUserToBackend({
         uid: user.uid,
         name: user.displayName,

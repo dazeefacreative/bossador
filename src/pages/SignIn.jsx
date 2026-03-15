@@ -34,14 +34,17 @@ export default function Signup() {
         <title>Signup | Bossador</title>
       </Helmet>
 
-      <main className="signup-section">
-        <div className="signup-container">
-          <div className="content-wrap">
-            <h2>
-              {content.signinTitleStart}{" "}<span>{content.signinTitleSpan}</span>{" "}{content.signinTitleEnd}
+      <main className="relative bg-gradient-to-b from-[#5B1E26] to-[#1C1C1C] text-white w-full h-screen sm:overflow-hidden">
+        <div className="pb-6 sm:pb-0 pt-16 max-w-[1160px] mx-auto flex flex-col sm:flex-row gap-8 justify-between items-start px-6 sm:px-0">
+          <div className="flex flex-col justify-between min-h-auto sm:min-h-0 max-w-2xl">
+            <div>
+            <h2 className="text-2xl sm:text-5xl">
+              {content.signinTitleStart}{" "}<span className="text-[var(--dusty-rose)]">{content.signinTitleSpan}</span>{" "}{content.signinTitleEnd}
             </h2>
-            <p>{content.signinBody}</p>
-            <div className="hero-image">
+            <p className="mt-4">{content.signinBody}</p>
+            </div>
+
+            <div className="absolute bottom-0 sm:static max-w-[700px] sm:-ml-[85px] sm:mb-0 sm:mt-[26px] ">
               <img src={women} alt="Bossador women" />
             </div>
           </div>
