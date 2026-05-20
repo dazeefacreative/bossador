@@ -5,10 +5,12 @@ import "./App.css";
 
 import Dashboard from "./pages/Dashboard";
 import Blog from "./pages/Blog";
+import Post from "./pages/Post";
 import SignIn from "./pages/SignIn";
 import Subscribe from "./pages/Subscribe";
 import ManageAccount from "./pages/ManageAccount";
 import Workshop from "./pages/Workshop";
+import NeuroDominance from "./pages/NeuroDominance";
 import NotFound from "./pages/NotFound";
 import NoContent from "./pages/NoContent";
 
@@ -39,7 +41,7 @@ export default function AppLayout() {
     </>
   );
 
-  const hideCompRoutes = ["/signin"];
+  const hideCompRoutes = ["/signin", "/neurodominance"];
   const hideComponents = hideCompRoutes.includes(location.pathname);
 
   return (
@@ -69,6 +71,18 @@ export default function AppLayout() {
         <Route path="/workshop" element={
           <ProtectedRoute user={user} subscription={user?.subscription} content={content}>
             <Workshop user={user} setUser={setUser} content={content} />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/blog/:slug" element={
+          <ProtectedRoute user={user} subscription={user?.subscription} content={content}>
+            <Post user={user} setUser={setUser} content={content} />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/neurodominance" element={
+          <ProtectedRoute user={user} subscription={user?.subscription} content={content}>
+            <NeuroDominance user={user} content={content} />
           </ProtectedRoute>
         } />
 

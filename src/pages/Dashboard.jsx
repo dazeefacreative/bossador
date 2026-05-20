@@ -1,15 +1,41 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
-import blogfeaturedimg from "../assets/images/BlogFeatured.png"
+import { getOrFetchPosts, sortPosts } from "../services/blogCache";
+import { stripHtmlAndExcerptByWords } from "../utils/htmlUtils";
+import { useNavigate } from "react-router-dom";
+
 import Newsletter from "../components/Newsletter";
-
 import mentorshipImg from "../assets/images/mentorship-image.png"
-import featuredImg from "../assets/images/mentorship-image.png"
-
-const words = "The World Economic Forum reports that communities grow stronger when women are supported, included, and given the space to thrive. Women are the backbone of families, businesses, and economies, yet their work is often unseen and their voices overlooked. Still, we continue to show up with grace, courage, and the determination to build something better."
 
 export default function Dashboard({content, user}) {
-  const [show, setShow] = useState(false)
+  const [showNewsletter, setShowNewsletter] = useState(false)
+  const navigate = useNavigate();
+  const go = (path) => navigate(path);
+  
+  const [post, setPost] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadPosts() {
+      const { data, error: err } = await getOrFetchPosts("sticky", controller.signal);
+  
+      if (data !== null) {
+        const sorted = sortPosts(data).slice(0, 1);
+        setPost(sorted[0]);
+
+      } else if (err) {
+        setError(true);
+      }
+
+      setLoading(false);
+    }
+
+    loadPosts();
+    return () => controller.abort();
+  }, []);
 
   const formatDate = (dateString) => {
     if (!dateString) return "";
@@ -104,32 +130,64 @@ export default function Dashboard({content, user}) {
         <div className="grid grid-cols-1 lg:grid-cols-6 gap-8">
           
           {/* Featured Blog */}
-          <div className="flex flex-col gap-10 items-center md:flex-row bg-white p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs col-span-1 lg:col-span-6 relative overflow-hidden hover:scale-102 transition-all duration-300">
-            
-            {/* Text content */}
-              <div className="">
-                { user &&
-                  <span className="rounded-lg bg-[#F6EFE4] border border-[#F57D69] text-[#F57D69] px-5 py-1 text-xs text-center">
-                  Hot Topic
-                </span>}
-                <h3 className="max-w-[400px] text-[20px] my-4">{user? content.blogTitle : content.dashboardTitle}</h3>
-                <p>{user? truncateText(content.blogBody, 50) : content.dashboardBody}</p>
-                <a href={user? "/mentorship" : "/signup"} 
-                className="inline-block text-center text-gray-700 bg-gray-300 max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-400 active:bg-gray-500">
-                  {user? "+ Read More" : "Sign Up"}
-                  </a>
+          {
+            loading ? ( 
+              <div className="animate-pulse flex flex-col gap-10 justify-between items-center md:flex-row bg-white p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs col-span-1 lg:col-span-6 relative overflow-hidden hover:scale-102 transition-all duration-300">
+                
+                {/* Text content */}
+              <div className=" w-full max-w-[550px]">
+                
+                <div className="rounded-lg w-20 h-6 bg-gray-300 px-5 py-1 text-xs text-center"/>
+                <div className="w-full max-w-[400px] text-[20px] my-4 h-10 bg-gray-400 rounded-lg"/>
+                <div className="flex flex-col gap-2">
+                  <div className="inline-block text-center text-gray-700 bg-gray-300 w-full text-sm px-5 py-1 h-4 rounded-lg"/>
+                  <div className="inline-block text-center text-gray-700 bg-gray-300 w-full text-sm px-5 py-1 h-4 rounded-lg"/>
+                  <div className="inline-block text-center text-gray-700 bg-gray-300 w-full text-sm px-5 py-1 h-4 rounded-lg"/>
+                  <div className="inline-block text-center text-gray-700 bg-gray-300 w-full text-sm px-5 py-1 h-4 rounded-lg"/>
+                  <div className="inline-block text-center text-gray-700 bg-gray-300 w-1/2 text-sm px-5 py-1 h-4 rounded-lg"/>
+                </div>
+                <div className="rounded-lg w-20 h-6 bg-gray-400 mt-4 px-5 py-1 text-xs text-center"/>
               </div>         
 
             {/* Image */}
-            <div className="w-full min-w-[300px] md:min-w-[450px] h-auto object-cover rounded-xl">
+            <div className="min-h-[200px] h-full w-full max-h-[500px] bg-gray-400 min-w-[300px] lg:min-w-[450px] h-auto object-cover rounded-xl"/>             
+          </div>
+            ) : error ? (
+              <div className="col-span-1 lg:col-span-6 p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs bg-white">
+                <p>Error loading featured blog post. Please try again later.</p>
+              </div>
+            ) :
+            (
+              <div className="flex flex-col gap-10 items-center md:flex-row bg-white p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs col-span-1 lg:col-span-6 relative overflow-hidden hover:scale-102 transition-all duration-300">
+                
+                {/* Text content */}
+                  <div className="">
+                { user &&
+                  <span className="rounded-lg bg-[#F6EFE4] border border-[#F57D69] text-[#F57D69] px-5 py-1 text-xs text-center">
+                  {post.featured && "Hot Topic"}
+                </span>}
+                <h3 className="max-w-[400px] text-[20px] my-4">{user? post.title : content.dashboardTitle}</h3>
+                <p>{user? stripHtmlAndExcerptByWords(post.content, 50) : content.dashboardBody}</p>
+                <button onClick={() => go(user? `blog/${post.slug}` : "signin")} 
+                className="inline-block text-center text-gray-700 bg-gray-300 max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-400 active:bg-gray-500">
+                  {user? "+ Read More" : "Sign Up"}
+                  </button>
+              </div>         
+
+            {/* Image */}
+            <div 
+            onClick={()=> go(user? `/blog/${post.slug}` : "")}
+            className="w-full min-w-[300px] md:min-w-[450px] h-auto object-cover rounded-xl">
               <img
-                src={user? content.blogFeaturedImg : content.featuredImg}
-                alt={user? content.blogTitle : content.dashboardTitle}
+                src={user? post.featured_image : content.featuredImg}
+                alt={user? post.title : content.dashboardTitle}
                 className="w-full h-full rounded-xl"
               />
             </div> 
 
           </div>
+
+            )}
 
           {/* Subscription Details */}
           <div className="col-span-1 lg:col-span-3 p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs bg-[#1F1C1C] hover:scale-102 transition-all duration-300">
@@ -137,21 +195,21 @@ export default function Dashboard({content, user}) {
             <p className="text-gray-300">Subscription Plan: <span className="text-white">{user?.subscription?.plan || "No subscription plan"}</span></p>
             <p className="text-gray-300">Purchase Date: <span className="text-white">{user?.subscription?.startDate ? formatDate(user.subscription.startDate) : "---"}</span></p>
             <p className="text-gray-300">Expires on: <span className="text-white">{user?.subscription?.endDate ? formatDate(user.subscription.endDate) : "---"}</span></p>
-            <a href="/subscribe" className="inline-block text-gray-700 bg-gray-100 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-300 active:bg-gray-400 mr-4">Manage Subscription</a>
-            <a href="/help#subsribe" className="inline-block cursor-pointer text-center text-gray-700 bg-[var(--dusty-rose)] max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-[var(--dusty-rose)]/60 active:bg-gray-400">Report issue</a>
+            <button onClick={() => go("/subscribe")} className="inline-block text-gray-700 bg-gray-100 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-300 active:bg-gray-400 mr-4">Manage Subscription</button>
+            <button onClick={() => go("/help")} className="inline-block cursor-pointer text-center text-gray-700 bg-[var(--dusty-rose)] max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-[var(--dusty-rose)]/60 active:bg-gray-400">Report issue</button>
           </div>
 
           {/* Newsletter */}
           <div className="col-span-1 lg:col-span-3 p-6 sm:p-10 rounded-2xl shadow-md backdrop-blur-xs bg-[var(--cherry-red)] hover:scale-102 transition-all duration-300">
             <div className="text-white mb-2 font-bold">{content.newsletterTitle}</div>
             <p className="text-gray-300 mb-2">{content.newsletterBody[0]}</p>
-            {!show ? (
-              <a
-                onClick={() => setShow(true)}
+            {!showNewsletter ? (
+              <button
+                onClick={() => setShowNewsletter(true)}
                 className="inline-block text-gray-700 bg-gray-100 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-300 active:bg-gray-400 cursor-pointer"
               >
                 Drop Email
-              </a>
+              </button>
             ) : (
               <Newsletter />
             )}
@@ -163,8 +221,8 @@ export default function Dashboard({content, user}) {
               <div className="text-[var(--espresso-brown)] mb-2 font-bold">Mentorship & Coaching</div>
               <p>Unlock your potential with expert mentorship and coaching. Get personalised guidance, practical strategies, and the confidence to take bold steps toward your goals. Sign up today and start growing with support that actually works!</p>
               <div className="flex items-center gap-4">
-              <a onClick={() => window.Calendly.initPopupWidget({url: "https://calendly.com/mumbossador/30min" })} className="inline-block cursor-pointer text-center text-gray-700 bg-[var(--dusty-rose)] max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-[var(--dusty-rose)]/60 active:bg-gray-400">Book a call</a>
-              <a href="/mentorship" className="inline-block text-center text-gray-700 bg-gray-300 max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-400 active:bg-gray-500">+ Read More</a>
+              <button onClick={() => window.Calendly.initPopupWidget({url: "https://calendly.com/mumbossador/30min" })} className="inline-block cursor-pointer text-center text-gray-700 bg-[var(--dusty-rose)] max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-[var(--dusty-rose)]/60 active:bg-gray-400">Book a call</button>
+              <button onClick={() => go("/mentorship")} className="inline-block text-center text-gray-700 bg-gray-300 max-w-34 text-sm px-5 py-1 rounded-lg mt-4 hover:bg-gray-400 active:bg-gray-500">+ Read More</button>
               </div>
             </div>
             <div className="h-full object-cover absolute -right-1 top-0 -z-1 md:-z-0">

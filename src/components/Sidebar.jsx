@@ -55,7 +55,7 @@ export default function Sidebar({ isOpen, onClose }) {
           </li>
 
           <li className="flex flex-row gap-[10px] px-2 py-3 cursor-pointer align-center transition-colors duration-200 ease-in-out text-[var(--espresso-brown)] hover:bg-[#F5E6E6] hover:text-[var(--cherry-red)] rounded-[5px]"
-              onClick={() => go("/exclusive-contents")}>
+              onClick={() => go("/blog")}>
             <span>{icons.blog}</span>
             Exclusive Contents
           </li>
@@ -72,6 +72,12 @@ export default function Sidebar({ isOpen, onClose }) {
             Courses & Workshops
           </li>
 
+          <li className="flex flex-row gap-[10px] px-2 py-3 cursor-pointer align-center transition-colors duration-200 ease-in-out text-[var(--espresso-brown)] hover:bg-[#F5E6E6] hover:text-[var(--cherry-red)] rounded-[5px]"
+              onClick={() => go("/neurodominance")}>
+            <span>{icons.neuro}</span>
+            NeuroDominance™
+          </li>
+
           <li className="flex flex-row gap-[10px] px-2 py-3 cursor-pointer align-center transition-colors duration-200 ease-in-out text-[var(--espresso-brown)] hover:bg-[#F5E6E6] hover:text-[var(--cherry-red)] rounded-[5px]">
             <span>{icons.consultant}</span>
                 <a             onClick={() =>
@@ -85,12 +91,6 @@ export default function Sidebar({ isOpen, onClose }) {
               onClick={() => go("/subscribe")}>
             <span>{icons.subsrciption}</span>
             Subscription Page
-          </li>
-
-          <li className="flex flex-row gap-[10px] px-2 py-3 cursor-pointer align-center transition-colors duration-200 ease-in-out text-[var(--espresso-brown)] hover:bg-[#F5E6E6] hover:text-[var(--cherry-red)] rounded-[5px]"
-              onClick={() => go("/newsletter")}>
-            <span>{icons.newspaper}</span>
-            Get Newsletter
           </li>
 
         </ul>

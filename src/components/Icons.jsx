@@ -5,7 +5,7 @@ import { FcGoogle } from "react-icons/fc";
 import { GoTrash } from "react-icons/go";
 import { LiaUserEditSolid } from "react-icons/lia";
 import { CiEdit } from "react-icons/ci";
-import { LuSearch } from "react-icons/lu";
+import { LuSearch, LuBrain } from "react-icons/lu";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
 import { MdPostAdd } from "react-icons/md";
 import { MdOutlineVoiceChat } from "react-icons/md";
@@ -35,6 +35,7 @@ export const icons = {
     editpassword: <CiEdit/>,
     subsrciption: <GoCreditCard/>,
     search: <LuSearch/>,
+    neuro: <LuBrain/>,
     shop: <FiShoppingCart/>,
     newspaper: <HiOutlineNewspaper/>,
     help: <MdOutlineLiveHelp/>,

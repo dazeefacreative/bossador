@@ -60,6 +60,12 @@
   font-style: normal;
 }
 
+body {
+  font-family: 'Lufga', sans-serif;
+  color: var(--text);
+  background-color: var(--background);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -91,6 +97,27 @@ p{
   padding: 50px 100px;
   margin-left: 260px;
 } */
+
+/* Search dropdown scrollbar */
+.search-dropdown::-webkit-scrollbar {
+  width: 5px;
+}
+.search-dropdown::-webkit-scrollbar-track {
+  background: var(--ivory);
+  border-radius: 99px;
+}
+.search-dropdown::-webkit-scrollbar-thumb {
+  background: var(--cherry-red);
+  border-radius: 99px;
+}
+.search-dropdown::-webkit-scrollbar-thumb:hover {
+  background: var(--espresso-brown);
+}
+/* Firefox */
+.search-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cherry-red) var(--ivory);
+}
 
 .path-heading{
   display: flex;
